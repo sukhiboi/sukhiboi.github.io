@@ -34,25 +34,22 @@
       }
     }
 
+    html { background: var(--bg); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg);
       color: var(--text);
       font: 1.0625rem/1.6 system-ui, sans-serif;
     }
 
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 3rem;
-      max-width: 60rem;
-      margin: 0 auto;
-      padding: 3rem 1.25rem;
-    }
+    body, main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+    body { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
 
     header, section, .items { display: grid; gap: 1.25rem; }
     .items { gap: 2rem; }
+    ul.items { list-style: none; padding: 0; }
+    ul.items > li { margin: 0; }
+    address { font-style: normal; }
 
     h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -.02em; }
     h2 { font-size: 1.0625rem; }
@@ -73,28 +70,28 @@
 
     .links { display: grid; gap: .25rem 1.75rem; list-style: none; padding: 0; }
     .links li { margin: 0; }
-    .links a { display: inline-block; padding: .4rem 0; }
+    .links a, .download a { display: inline-block; padding: .4rem 0; }
 
     dl { display: grid; gap: .75rem; }
 
     @media (min-width: 30rem) {
-      .links { grid-template-columns: repeat(2, max-content); }
+      .links { grid-template-columns: repeat(3, max-content); }
     }
 
     @media (min-width: 48rem) {
-      main { padding-block: 5rem; }
+      body { padding-block: 5rem; }
       section { grid-template-columns: 11rem 1fr; }
-      .links { grid-template-columns: repeat(4, max-content); }
       dl > div { display: grid; grid-template-columns: 9rem 1fr; }
     }
 
     @media print {
       :root { --bg: #fff; --text: #000; --muted: #333; --line: #999; --accent: #000; }
       body { font-size: 10pt; line-height: 1.4; }
-      main { gap: 1rem; padding: 0; }
+      body, main { gap: 1rem; }
+      body { padding: 0; }
       section { padding-top: .75rem; }
       .items { gap: .75rem; }
-      .items > div { break-inside: avoid; }
+      .items > * { break-inside: avoid; }
       .download { display: none; }
     }
   </style>
@@ -153,38 +150,40 @@
   </script>
 </head>
 <body>
-<main>
   <header>
     <h1>Sukhdev Singh</h1>
     <p class="role">Senior Application Developer at Thoughtworks, Bengaluru</p>
     <p>I’m Sukhdev Singh, a frontend-focused developer with over five years of experience building React and TypeScript applications for enterprise e-commerce. Most of my recent work is frontend architecture: splitting a monolith into micro-frontends and bringing React into legacy platforms. I also work on the Spring Boot services and delivery pipelines behind them, and I’m working toward a tech lead role.</p>
-    <ul class="links">
-      <li class="download"><a href="/Sukhdev_Singh_Resume.pdf" download>Download resume (PDF)</a></li>
-      <li><!--email_off--><a href="mailto:hello@sukhiboi.com">hello@sukhiboi.com</a><!--/email_off--></li>
-      <li><a href="https://github.com/sukhiboi" rel="me">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/sukhiboi" rel="me">LinkedIn</a></li>
-    </ul>
+    <p class="download"><a href="/Sukhdev_Singh_Resume.pdf" download>Download resume (PDF)</a></p>
+    <address>
+      <ul class="links">
+        <li><!--email_off--><a href="mailto:hello@sukhiboi.com">hello@sukhiboi.com</a><!--/email_off--></li>
+        <li><a href="https://github.com/sukhiboi" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sukhiboi" rel="me">LinkedIn</a></li>
+      </ul>
+    </address>
   </header>
 
+<main>
   <section aria-labelledby="work">
     <h2 id="work">Selected work</h2>
     <div class="items">
-      <div>
+      <article>
         <h3>Extracting a micro-frontend from a monolith</h3>
         <p>Led a team of two to move order management out of a monolithic React app and into a standalone micro-frontend with Webpack Module Federation. It went live in December 2026, and another team can now use it too. I also designed a wider migration and presented the trade-offs and a working proof of concept to client stakeholders.</p>
-      </div>
-      <div>
+      </article>
+      <article>
         <h3>React inside a legacy SAP Hybris platform</h3>
         <p>Reverse-engineered the platform to find a way to inject React at runtime. The pattern is still in production and made a gradual migration possible.</p>
-      </div>
-      <div>
+      </article>
+      <article>
         <h3>A production notifications service</h3>
         <p>Owned a Spring Boot and RabbitMQ service while I was on the project, handling incidents and helping other teams integrate. I proposed three architecture options to close a production gap, and one was approved in the architecture decision forum.</p>
-      </div>
-      <div>
+      </article>
+      <article>
         <h3>Database setup in under a minute</h3>
         <p>Refactored a PowerShell script of about 3,000 lines into modular code, so provisioning a database no longer took one to two hours.</p>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -200,15 +199,15 @@
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
     <div class="items">
-      <div>
+      <article>
         <h3>Senior Application Developer, Thoughtworks</h3>
         <p class="meta"><time datetime="2024-09">September 2024</time> to present</p>
         <ul>
           <li>Lead micro-frontend design and delivery with React and Module Federation.</li>
           <li>Wrote a Gradle plugin that extends Spring Security with role-based annotations, closing an authorization gap in the backend APIs.</li>
         </ul>
-      </div>
-      <div>
+      </article>
+      <article>
         <h3>Application Developer, Thoughtworks</h3>
         <p class="meta"><time datetime="2021-09">September 2021</time> to <time datetime="2024-08">August 2024</time></p>
         <ul>
@@ -216,12 +215,12 @@
           <li>Owned frontend CI/CD on the B2B platform and cut build time from 25 minutes to 8–10 with test sharding.</li>
           <li>Built data pipelines from a Databricks data lake into the application database.</li>
         </ul>
-      </div>
-      <div>
+      </article>
+      <article>
         <h3>STEP Intern, Thoughtworks</h3>
         <p class="meta"><time datetime="2019-07">July 2019</time> to <time datetime="2021-08">August 2021</time></p>
         <p>Joined through a nationwide program for early-career engineers and learned full-stack development and engineering practices.</p>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -237,16 +236,16 @@
 
   <section aria-labelledby="education">
     <h2 id="education">Education</h2>
-    <div class="items">
-      <div>
+    <ul class="items">
+      <li>
         <h3>Bachelor of Computer Applications, with Distinction</h3>
-        <p class="meta">Alagappa University, 2020 to 2021</p>
-      </div>
-      <div>
+        <p class="meta">Alagappa University, <time>2020</time> to <time>2021</time></p>
+      </li>
+      <li>
         <h3>Diploma in Computer Engineering, with Distinction</h3>
-        <p class="meta">Guru Nanak Dev Polytechnic College, 2016 to 2019</p>
-      </div>
-    </div>
+        <p class="meta">Guru Nanak Dev Polytechnic College, <time>2016</time> to <time>2019</time></p>
+      </li>
+    </ul>
   </section>
 </main>
 </body>
