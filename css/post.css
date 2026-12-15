@@ -1,9 +1,0 @@
-nav {
-    grid-template-columns: 1fr 1fr 1fr;
-}
-
-@media (min-width: 1024px) {
-    .header-title-content {
-        grid-template-columns: 70% 30%;
-    }
-}
