@@ -7,6 +7,7 @@
   <meta name="description" content="Sukhdev Singh is a Senior Application Developer at Thoughtworks in Bengaluru, working on React, TypeScript and micro-frontends.">
   <meta name="google-site-verification" content="dkuXkmOC5fJIbVfeA44OU_m5iZMPNz_TXya1X9lwXBo">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#dbe3ff">
   <meta property="og:title" content="Sukhdev Singh, Senior Application Developer">
   <meta property="og:description" content="React, TypeScript and micro-frontends.">
   <meta property="og:image" content="https://sukhiboi.com/sukhdev-singh.jpg">
@@ -31,17 +32,21 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--bg); }
+    html { background: var(--band); } /* iPhone Safari colours its top bar from this */
 
     body {
       max-width: 62rem;
       margin: 0 auto;
-      padding: 0 1.25rem 2.5rem;
+      padding: 0 1.25rem;
       color: var(--text);
       font: 1.0625rem/1.6 system-ui, sans-serif;
     }
 
-    body, main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4rem; }
+    body, main { display: grid; grid-template-columns: minmax(0, 1fr); }
+    main { gap: 4rem; padding-block: 4rem; }
+
+    /* White that reaches both edges of the screen */
+    main, footer { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax -1px); }
 
     /* Type */
     h1 { font-size: 1.25rem; line-height: 1.3; }
@@ -61,7 +66,7 @@
     .button:hover { text-decoration: underline; }
 
     /* Header */
-    header { display: grid; gap: 1.25rem; padding-block: 2.5rem; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+    header { display: grid; gap: 1.25rem; padding-block: 2.5rem; }
     .photo { width: 7rem; height: 7rem; border-radius: 12px; }
     .actions { display: grid; gap: 1rem; justify-items: start; margin-top: .5rem; }
     address { font-style: normal; }
@@ -77,11 +82,11 @@
     .item { display: grid; gap: .5rem; align-content: start; }
     .points { display: grid; gap: .4rem; padding-left: 1.2rem; }
 
-    footer { border-top: 2px solid var(--line); padding-top: 1.5rem; color: var(--muted); font-size: .9375rem; }
+    footer { border-top: 2px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .9375rem; }
 
     @media (min-width: 48rem) {
-      body { padding-bottom: 3rem; gap: 4.5rem; }
-      main { gap: 5rem; }
+      main { gap: 5rem; padding-block: 4.5rem; }
+      footer { padding-bottom: 3rem; }
 
       header { padding-block: 4.5rem; grid-template-columns: minmax(0, 1fr) 14rem; column-gap: 3rem; }
       header > * { grid-column: 1; }
@@ -99,7 +104,7 @@
       :root { --text: #000; --muted: #333; --band: #fff; --line: #999; --accent: #000; }
       header { padding: 0; }
       body { font-size: 10pt; line-height: 1.4; padding: 0; }
-      body, main { gap: 1.25rem; }
+      main { gap: 1.25rem; padding-block: 1.25rem 0; }
       section { gap: .75rem; }
       section + section { border-top-width: 1px; padding-top: .75rem; }
       .items { gap: .9rem; }
