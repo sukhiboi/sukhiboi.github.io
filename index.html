@@ -1,285 +1,568 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sukhdev Singh, Senior Application Developer (React, TypeScript)</title>
-  <meta name="description" content="Sukhdev Singh is a Senior Application Developer at Thoughtworks in Bengaluru, working on React, TypeScript and micro-frontends.">
-  <meta name="google-site-verification" content="dkuXkmOC5fJIbVfeA44OU_m5iZMPNz_TXya1X9lwXBo">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#dbe3ff">
-  <meta property="og:title" content="Sukhdev Singh, Senior Application Developer">
-  <meta property="og:description" content="React, TypeScript and micro-frontends.">
-  <meta property="og:image" content="https://sukhiboi.com/sukhdev-singh.jpg">
-  <meta property="og:image:alt" content="Portrait of Sukhdev Singh">
-  <meta property="og:type" content="profile">
-  <meta property="og:site_name" content="Sukhdev Singh">
-  <meta name="twitter:card" content="summary">
-  <meta property="og:url" content="https://sukhiboi.com/">
-  <link rel="canonical" href="https://sukhiboi.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232cbe8f'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%231f2b1c'%3ES%3C/text%3E%3C/svg%3E">
-  <style>
-    /* Colours sampled from the photo */
-    :root {
-      --bg: #fff;
-      --text: #1f2b1c;    /* palms, darkened */
-      --muted: #56634d;   /* palms */
-      --band: #dbe3ff;    /* shirt, lightened */
-      --line: #a6b2fa;    /* shirt */
-      --button: #2cbe8f;  /* turban */
-      --accent: #08694a;  /* turban, darkened */
-      --heading: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--band); } /* iPhone Safari colours its top bar from this */
-
-    body {
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-      color: var(--text);
-      font: 1.0625rem/1.6 system-ui, sans-serif;
-    }
-
-    body, main { display: grid; grid-template-columns: minmax(0, 1fr); }
-    main { gap: 4rem; padding-block: 4rem; }
-
-    /* White that reaches both edges of the screen */
-    main, footer { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax -1px); }
-
-    /* Type */
-    h1 { font-size: 1.25rem; line-height: 1.3; }
-    h2, .lead { font-family: var(--heading); }
-    h2, .lead { text-wrap: balance; }
-    .lead { font-size: clamp(2.25rem, 7.5vw, 4rem); font-weight: 700; line-height: 1.06; letter-spacing: -.02em; }
-    h2 { font-size: 2rem; line-height: 1.2; }
-    h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.42; text-wrap: pretty; }
-    p, li, dd { max-width: 62ch; text-wrap: pretty; }
-    .meta, dt { color: var(--muted); }
-
-    /* Links */
-    a { color: var(--accent); text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .button { display: inline-block; padding: .65rem 1.25rem; border-radius: 6px; background: var(--button); color: var(--text); font-weight: 600; text-decoration: none; }
-    .button:hover { text-decoration: underline; }
-
-    /* Header */
-    header { display: grid; gap: 1.25rem; padding-block: 2.5rem; }
-    .photo { width: 7rem; height: 7rem; border-radius: 12px; }
-    .actions { display: grid; gap: 1rem; justify-items: start; margin-top: .5rem; }
-    address { font-style: normal; }
-    .links { display: grid; grid-auto-flow: column; justify-content: start; gap: 1.25rem; list-style: none; }
-    .links a { display: inline-block; padding: .4rem 0; }
-
-    /* Sections */
-    section { display: grid; gap: 2rem; }
-    section + section { border-top: 2px solid var(--line); padding-top: 2rem; }
-    .items, dl { display: grid; gap: 2.5rem; }
-    dl { gap: 1rem; }
-    ul.items { list-style: none; }
-    .item { display: grid; gap: .5rem; align-content: start; }
-    .points { display: grid; gap: .4rem; padding-left: 1.2rem; }
-
-    footer { border-top: 2px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .9375rem; }
-
-    @media (min-width: 48rem) {
-      main { gap: 5rem; padding-block: 4.5rem; }
-      footer { padding-bottom: 3rem; }
-
-      header { padding-block: 4.5rem; grid-template-columns: minmax(0, 1fr) 14rem; column-gap: 3rem; }
-      header > * { grid-column: 1; }
-      .photo { grid-column: 2; grid-row: 1 / span 4; width: 14rem; height: 14rem; }
-      .actions { grid-template-columns: max-content max-content; align-items: center; column-gap: 2rem; }
-
-      .item, dl > div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: 2.5rem; }
-      .split { grid-template-columns: 16rem minmax(0, 1fr); column-gap: 2.5rem; }
-      .split .points { padding-top: .4rem; }
-      .dated > * { grid-column: 2; }
-      .dated > .meta { grid-column: 1; grid-row: 1; padding-top: .1rem; }
-    }
-
-    @media print {
-      :root { --text: #000; --muted: #333; --band: #fff; --line: #999; --accent: #000; }
-      header { padding: 0; }
-      body { font-size: 10pt; line-height: 1.4; padding: 0; }
-      main { gap: 1.25rem; padding-block: 1.25rem 0; }
-      section { gap: .75rem; }
-      section + section { border-top-width: 1px; padding-top: .75rem; }
-      .items { gap: .9rem; }
-      .item { break-inside: avoid; }
-      .lead { font-size: 1.75rem; }
-      h2 { font-size: 1.3rem; }
-      h3 { font-size: 1.05rem; }
-      .photo { width: 6rem; height: 6rem; justify-self: end; }
-      .button, footer { display: none; }
-      a[href^="mailto:"]::after { content: ": hello@sukhiboi.com"; }
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "url": "https://sukhiboi.com/",
-    "dateModified": "2026-12-15T00:00:00+05:30",
-    "mainEntity": {
-      "@type": "Person",
-      "@id": "https://sukhiboi.com/#person",
-      "name": "Sukhdev Singh",
-      "alternateName": "sukhiboi",
-      "url": "https://sukhiboi.com/",
-      "image": "https://sukhiboi.com/sukhdev-singh.jpg",
-      "jobTitle": "Senior Application Developer",
-      "description": "Senior Application Developer at Thoughtworks in Bengaluru, working on React, TypeScript and micro-frontends.",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Thoughtworks",
-        "url": "https://www.thoughtworks.com/"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru",
-        "addressCountry": "IN"
-      },
-      "alumniOf": [
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "Alagappa University"
-        },
-        {
-          "@type": "EducationalOrganization",
-          "name": "Guru Nanak Dev Polytechnic College"
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sukhdev Singh, Senior Application Developer (React, TypeScript)</title>
+    <meta name="description"
+          content="Sukhdev Singh is a Senior Application Developer at Thoughtworks in Bengaluru, working on React, TypeScript and micro-frontends.">
+    <meta name="google-site-verification" content="dkuXkmOC5fJIbVfeA44OU_m5iZMPNz_TXya1X9lwXBo">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#dbe3ff">
+    <meta property="og:title" content="Sukhdev Singh, Senior Application Developer">
+    <meta property="og:description" content="React, TypeScript and micro-frontends.">
+    <meta property="og:image" content="https://sukhiboi.com/sukhdev-singh.jpg">
+    <meta property="og:image:alt" content="Portrait of Sukhdev Singh">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Sukhdev Singh">
+    <meta name="twitter:card" content="summary">
+    <meta property="og:url" content="https://sukhiboi.com/">
+    <link rel="canonical" href="https://sukhiboi.com/">
+    <link rel="icon"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232cbe8f'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%231f2b1c'%3ES%3C/text%3E%3C/svg%3E">
+    <style>
+        /* Colours sampled from the photo */
+        :root {
+            --bg: #fff;
+            --text: #1f2b1c; /* palms, darkened */
+            --muted: #56634d; /* palms */
+            --band: #dbe3ff; /* shirt, lightened */
+            --line: #a6b2fa; /* shirt */
+            --button: #2cbe8f; /* turban */
+            --accent: #08694a; /* turban, darkened */
+            --heading: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", serif;
         }
-      ],
-      "knowsAbout": [
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "Micro-frontends",
-        "Webpack Module Federation",
-        "Frontend architecture",
-        "Java",
-        "Spring Boot",
-        "RabbitMQ",
-        "CI/CD"
-      ],
-      "sameAs": [
-        "https://github.com/sukhiboi",
-        "https://www.linkedin.com/in/sukhiboi"
-      ]
-    }
-  }
-  </script>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background: var(--band);
+        }
+
+        /* iPhone Safari colours its top bar from this */
+
+        body {
+            max-width: 62rem;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+            color: var(--text);
+            font: 1.0625rem/1.6 system-ui, sans-serif;
+        }
+
+        body, main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        main {
+            gap: 4rem;
+            padding-block: 4rem;
+        }
+
+        /* White that reaches both edges of the screen */
+        main, footer {
+            background: var(--bg);
+            box-shadow: 0 0 0 100vmax var(--bg);
+            clip-path: inset(0 -100vmax -1px);
+        }
+
+        /* Type */
+        h1 {
+            font-size: 1.25rem;
+            line-height: 1.3;
+        }
+
+        h2, .lead {
+            font-family: var(--heading);
+        }
+
+        h2, .lead {
+            text-wrap: balance;
+        }
+
+        .lead {
+            font-size: clamp(2.25rem, 7.5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -.02em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            line-height: 1.42;
+            text-wrap: pretty;
+        }
+
+        p, li, dd {
+            max-width: 62ch;
+            text-wrap: pretty;
+        }
+
+        .meta, dt {
+            color: var(--muted);
+        }
+
+        /* Links */
+        a {
+            color: var(--accent);
+            text-underline-offset: .2em;
+        }
+
+        a:hover {
+            text-decoration-thickness: 2px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: .65rem 1.25rem;
+            border-radius: 6px;
+            background: var(--button);
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        header {
+            display: grid;
+            gap: 1.25rem;
+            padding-block: 2.5rem;
+        }
+
+        .photo {
+            width: 7rem;
+            height: 7rem;
+            border-radius: 12px;
+        }
+
+        .actions {
+            display: grid;
+            gap: 1rem;
+            justify-items: start;
+            margin-top: .5rem;
+        }
+
+        address {
+            font-style: normal;
+        }
+
+        .links {
+            display: grid;
+            grid-auto-flow: column;
+            justify-content: start;
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .links a {
+            display: inline-block;
+            padding: .4rem 0;
+        }
+
+        /* Sections */
+        section {
+            display: grid;
+            gap: 2rem;
+        }
+
+        section + section {
+            border-top: 2px solid var(--line);
+            padding-top: 2rem;
+        }
+
+        .items, dl {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        dl {
+            gap: 1rem;
+        }
+
+        ul.items {
+            list-style: none;
+        }
+
+        .item {
+            display: grid;
+            gap: .5rem;
+            align-content: start;
+        }
+
+        .points {
+            display: grid;
+            gap: .4rem;
+            padding-left: 1.2rem;
+        }
+
+        footer {
+            border-top: 2px solid var(--line);
+            padding-block: 1.5rem 2.5rem;
+            color: var(--muted);
+            font-size: .9375rem;
+        }
+
+        @media (min-width: 48rem) {
+            main {
+                gap: 5rem;
+                padding-block: 4.5rem;
+            }
+
+            footer {
+                padding-bottom: 3rem;
+            }
+
+            header {
+                padding-block: 4.5rem;
+                grid-template-columns: minmax(0, 1fr) 14rem;
+                column-gap: 3rem;
+            }
+
+            header > * {
+                grid-column: 1;
+            }
+
+            .photo {
+                grid-column: 2;
+                grid-row: 1 / span 4;
+                width: 14rem;
+                height: 14rem;
+            }
+
+            .actions {
+                grid-template-columns: max-content max-content;
+                align-items: center;
+                column-gap: 2rem;
+            }
+
+            .item, dl > div {
+                display: grid;
+                grid-template-columns: 16rem minmax(0, 1fr);
+                column-gap: 2.5rem;
+            }
+
+            .split {
+                grid-template-columns: 16rem minmax(0, 1fr);
+                column-gap: 2.5rem;
+            }
+
+            .split .points {
+                padding-top: .4rem;
+            }
+
+            .dated > * {
+                grid-column: 2;
+            }
+
+            .dated > .meta {
+                grid-column: 1;
+                grid-row: 1;
+                padding-top: .1rem;
+            }
+        }
+
+        @media print {
+            :root {
+                --text: #000;
+                --muted: #333;
+                --band: #fff;
+                --line: #999;
+                --accent: #000;
+            }
+
+            header {
+                padding: 0;
+            }
+
+            body {
+                font-size: 10pt;
+                line-height: 1.4;
+                padding: 0;
+            }
+
+            main {
+                gap: 1.25rem;
+                padding-block: 1.25rem 0;
+            }
+
+            section {
+                gap: .75rem;
+            }
+
+            section + section {
+                border-top-width: 1px;
+                padding-top: .75rem;
+            }
+
+            .items {
+                gap: .9rem;
+            }
+
+            .item {
+                break-inside: avoid;
+            }
+
+            .lead {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.05rem;
+            }
+
+            .photo {
+                width: 6rem;
+                height: 6rem;
+                justify-self: end;
+            }
+
+            .button, footer {
+                display: none;
+            }
+
+            a[href^="mailto:"]::after {
+                content: ": hello@sukhiboi.com";
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "url": "https://sukhiboi.com/",
+            "dateModified": "2026-12-15T00:00:00+05:30",
+            "mainEntity": {
+                "@type": "Person",
+                "@id": "https://sukhiboi.com/#person",
+                "name": "Sukhdev Singh",
+                "alternateName": "sukhiboi",
+                "url": "https://sukhiboi.com/",
+                "image": "https://sukhiboi.com/sukhdev-singh.jpg",
+                "jobTitle": "Senior Application Developer",
+                "description": "Senior Application Developer at Thoughtworks in Bengaluru, working on React, TypeScript and micro-frontends.",
+                "worksFor": {
+                    "@type": "Organization",
+                    "name": "Thoughtworks",
+                    "url": "https://www.thoughtworks.com/"
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Bengaluru",
+                    "addressCountry": "IN"
+                },
+                "alumniOf": [
+                    {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Alagappa University"
+                    },
+                    {
+                        "@type": "EducationalOrganization",
+                        "name": "Guru Nanak Dev Polytechnic College"
+                    }
+                ],
+                "knowsAbout": [
+                    "React",
+                    "TypeScript",
+                    "JavaScript",
+                    "Micro-frontends",
+                    "Webpack Module Federation",
+                    "Frontend architecture",
+                    "Java",
+                    "Spring Boot",
+                    "RabbitMQ",
+                    "CI/CD"
+                ],
+                "sameAs": [
+                    "https://github.com/sukhiboi",
+                    "https://www.linkedin.com/in/sukhiboi"
+                ]
+            }
+        }
+    </script>
 </head>
 <body>
-  <header>
-    <img class="photo" src="/sukhdev-singh.jpg" width="400" height="400" alt="Portrait of Sukhdev Singh" fetchpriority="high">
+<header>
+    <img class="photo" src="/sukhdev-singh.jpg" width="400" height="400" alt="Portrait of Sukhdev Singh"
+         fetchpriority="high">
     <h1>Sukhdev Singh</h1>
     <p class="lead">I work on frontend architecture and micro-frontends.</p>
-    <p>I’m a Senior Application Developer at Thoughtworks in Bengaluru, with over five years of experience building React and TypeScript applications. More recently, I’ve moved into designing solutions as well as building them, including a micro-frontend, a notifications service improvement and automated database setup.</p>
+    <p>I’m a Senior Application Developer at Thoughtworks in Bengaluru, with over five years of experience building
+        React and TypeScript applications. More recently, I’ve moved into designing solutions as well as building them,
+        including a micro-frontend, a notifications service improvement and automated database setup.</p>
     <div class="actions">
-      <a class="button" href="/Sukhdev_Singh_Resume.pdf" download>Download resume (PDF)</a>
-      <address>
-        <ul class="links">
-          <li><!--email_off--><a href="mailto:hello@sukhiboi.com">Email</a><!--/email_off--></li>
-          <li><a href="https://github.com/sukhiboi" rel="me">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/sukhiboi" rel="me">LinkedIn</a></li>
-        </ul>
-      </address>
+        <a class="button" href="/Sukhdev_Singh_Resume.pdf" download>Download resume (PDF)</a>
+        <address>
+            <ul class="links">
+                <li><!--email_off--><a href="mailto:hello@sukhiboi.com">Email</a><!--/email_off--></li>
+                <li><a href="https://github.com/sukhiboi" rel="me">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/sukhiboi" rel="me">LinkedIn</a></li>
+            </ul>
+        </address>
     </div>
-  </header>
+</header>
 
 <main>
-  <section aria-labelledby="work">
-    <h2 id="work">Selected work</h2>
-    <div class="items">
-      <article class="item">
-        <h3>Extracting a micro-frontend from a monolith</h3>
-        <p>Led a team of two to move order management out of a monolithic React app and into a standalone micro-frontend with Webpack Module Federation. It went live in December 2026, and another team can now use it too. I also designed a wider migration and presented the trade-offs and a working proof of concept to client stakeholders.</p>
-      </article>
-      <article class="item">
-        <h3>A production notifications service</h3>
-        <p>Owned a Spring Boot and RabbitMQ service while I was on the project, handling incidents and helping other teams integrate. I proposed three architecture options to close a production gap, and one was approved in the architecture decision forum.</p>
-      </article>
-      <article class="item">
-        <h3>Database setup in under a minute</h3>
-        <p>Refactored a PowerShell script of about 3,000 lines into modular code, so provisioning a database no longer took one to two hours.</p>
-      </article>
-      <article class="item">
-        <h3>Adding React to a legacy SAP Hybris site</h3>
-        <p>Worked out which parts of the HTML rendered by SAP we could use, and loaded our React scripts into them. That let us add React UI to the existing pages.</p>
-      </article>
-    </div>
-  </section>
+    <section aria-labelledby="work">
+        <h2 id="work">Selected work</h2>
+        <div class="items">
+            <article class="item">
+                <h3>Extracting a micro-frontend from a monolith</h3>
+                <p>Led a team of two to move order management out of a monolithic React app and into a standalone
+                    micro-frontend with Webpack Module Federation. It went live in December 2026, and another team can
+                    now use it too. I also designed a wider migration and presented the trade-offs and a working proof
+                    of concept to client stakeholders.</p>
+            </article>
+            <article class="item">
+                <h3>A production notifications service</h3>
+                <p>Owned a Spring Boot and RabbitMQ service while I was on the project, handling incidents and helping
+                    other teams integrate. I proposed three architecture options to close a production gap, and one was
+                    approved in the architecture decision forum.</p>
+            </article>
+            <article class="item">
+                <h3>Database setup in under a minute</h3>
+                <p>Refactored a PowerShell script of about 3,000 lines into modular code, so provisioning a database no
+                    longer took one to two hours.</p>
+            </article>
+            <article class="item">
+                <h3>Adding React to a legacy SAP Hybris site</h3>
+                <p>Worked out which parts of the HTML rendered by SAP we could use, and loaded our React scripts into
+                    them. That let us add React UI to the existing pages.</p>
+            </article>
+        </div>
+    </section>
 
-  <section class="split" aria-labelledby="leadership">
-    <h2 id="leadership">Leadership</h2>
-    <ul class="points">
-      <li>Represented my team’s UI applications in a client forum of around 15 teams.</li>
-      <li>Set coding standards and mentored new joiners.</li>
-      <li>Helped my team move to the client’s internal infrastructure platform.</li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
-    <div class="items">
-      <article class="item dated">
-        <h3>Senior Application Developer, Thoughtworks</h3>
-        <p class="meta"><time datetime="2024-09">September 2024</time> to present</p>
+    <section class="split" aria-labelledby="leadership">
+        <h2 id="leadership">Leadership</h2>
         <ul class="points">
-          <li>Lead micro-frontend design and delivery with React and Module Federation.</li>
-          <li>Wrote a Gradle plugin that extends Spring Security with role-based annotations, closing an authorization gap in the backend APIs.</li>
+            <li>Represented my team’s UI applications in a client forum of around 15 teams.</li>
+            <li>Set coding standards and mentored new joiners.</li>
+            <li>Helped my team move to the client’s internal infrastructure platform.</li>
         </ul>
-      </article>
-      <article class="item dated">
-        <h3>Application Developer, Thoughtworks</h3>
-        <p class="meta"><time datetime="2021-09">September 2021</time> to <time datetime="2024-08">August 2024</time></p>
-        <ul class="points">
-          <li>Worked on two React and TypeScript applications, a B2C store and a B2B dealer platform. Both shipped to production.</li>
-          <li>Set up the B2B platform’s repository, which several teams went on to own together.</li>
-          <li>Owned frontend CI/CD on the B2B platform and cut build time from 25 minutes to 8–10 with test sharding.</li>
-          <li>Built data pipelines from a Databricks data lake into the application database.</li>
+    </section>
+
+    <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="items">
+            <article class="item dated">
+                <h3>Senior Application Developer, Thoughtworks</h3>
+                <p class="meta">
+                    <time datetime="2024-09">September 2024</time>
+                    to present
+                </p>
+                <ul class="points">
+                    <li>Lead micro-frontend design and delivery with React and Module Federation.</li>
+                    <li>Wrote a Gradle plugin that extends Spring Security with role-based annotations, closing an
+                        authorization gap in the backend APIs.
+                    </li>
+                </ul>
+            </article>
+            <article class="item dated">
+                <h3>Application Developer, Thoughtworks</h3>
+                <p class="meta">
+                    <time datetime="2021-09">September 2021</time>
+                    to
+                    <time datetime="2024-08">August 2024</time>
+                </p>
+                <ul class="points">
+                    <li>Worked on two React and TypeScript applications, a B2C store and a B2B dealer platform. Both
+                        shipped to production.
+                    </li>
+                    <li>Set up the B2B platform’s repository, which several teams went on to own together.</li>
+                    <li>Owned frontend CI/CD on the B2B platform and cut build time from 25 minutes to 8–10 with test
+                        sharding.
+                    </li>
+                    <li>Built data pipelines from a Databricks data lake into the application database.</li>
+                </ul>
+            </article>
+            <article class="item dated">
+                <h3>STEP Intern, Thoughtworks</h3>
+                <p class="meta">
+                    <time datetime="2019-07">July 2019</time>
+                    to
+                    <time datetime="2021-08">August 2021</time>
+                </p>
+                <p>Joined through a nationwide program for early-career engineers and learned full-stack development and
+                    engineering practices.</p>
+            </article>
+        </div>
+    </section>
+
+    <section aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <dl>
+            <div>
+                <dt>Frontend</dt>
+                <dd>React, TypeScript, JavaScript, HTML, CSS, micro-frontends</dd>
+            </div>
+            <div>
+                <dt>Build and test</dt>
+                <dd>Module Federation, Webpack, Jest, Storybook</dd>
+            </div>
+            <div>
+                <dt>Backend</dt>
+                <dd>Java, Spring Boot, Node.js, REST APIs, RabbitMQ</dd>
+            </div>
+            <div>
+                <dt>Delivery</dt>
+                <dd>Docker, Kubernetes, GitHub Actions</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <ul class="items">
+            <li class="item dated">
+                <h3>Bachelor of Computer Applications, with Distinction</h3>
+                <p class="meta">
+                    <time>2020</time>
+                    to
+                    <time>2021</time>
+                </p>
+                <p>Alagappa University</p>
+            </li>
+            <li class="item dated">
+                <h3>Diploma in Computer Engineering, with Distinction</h3>
+                <p class="meta">
+                    <time>2016</time>
+                    to
+                    <time>2019</time>
+                </p>
+                <p>Guru Nanak Dev Polytechnic College</p>
+            </li>
         </ul>
-      </article>
-      <article class="item dated">
-        <h3>STEP Intern, Thoughtworks</h3>
-        <p class="meta"><time datetime="2019-07">July 2019</time> to <time datetime="2021-08">August 2021</time></p>
-        <p>Joined through a nationwide program for early-career engineers and learned full-stack development and engineering practices.</p>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 id="skills">Skills</h2>
-    <dl>
-      <div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, HTML, CSS, micro-frontends</dd></div>
-      <div><dt>Build and test</dt><dd>Module Federation, Webpack, Jest, Storybook</dd></div>
-      <div><dt>Backend</dt><dd>Java, Spring Boot, Node.js, REST APIs, RabbitMQ</dd></div>
-      <div><dt>Delivery</dt><dd>Docker, Kubernetes, GitHub Actions</dd></div>
-    </dl>
-  </section>
-
-  <section aria-labelledby="education">
-    <h2 id="education">Education</h2>
-    <ul class="items">
-      <li class="item dated">
-        <h3>Bachelor of Computer Applications, with Distinction</h3>
-        <p class="meta"><time>2020</time> to <time>2021</time></p>
-        <p>Alagappa University</p>
-      </li>
-      <li class="item dated">
-        <h3>Diploma in Computer Engineering, with Distinction</h3>
-        <p class="meta"><time>2016</time> to <time>2019</time></p>
-        <p>Guru Nanak Dev Polytechnic College</p>
-      </li>
-    </ul>
-  </section>
+    </section>
 </main>
 
-  <footer>
+<footer>
     <p>© 2026 Sukhdev Singh</p>
-  </footer>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "568e3639aa414e0bbd281cd9f5e41313"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
